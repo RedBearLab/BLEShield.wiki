@@ -1,5 +1,5 @@
 # Make BLE Shield compatible with DUE #
-Last Updated: 2014-07-18
+Last Updated: 2014-12-11
 
 ---
 
@@ -34,7 +34,7 @@ Make BLE library compatible with DUE so that BLE Shield and DUE can work togethe
 
 1. Please follow our [BLE Shield Getting Started Guide](http://redbearlab.com/getting-started-bleshield/) to set up BLE libraries.
 
-2. Nevigate to Arduino library -> RBL_ nRF8001 and open RBL_ nRF8001.cpp. Add conditional compilation for SPI code. It locates at the beginning and the end of the function ble_ begin() and ble_ do_ events().
+2. Nevigate to Arduino library -> RBL\_nRF8001 and open RBL\_nRF8001.cpp. Add conditional compilation for SPI code. It locates at the beginning and the end of the function `ble_begin()` and `ble_do_events()`.
 
 		void ble_begin()
 		{
@@ -67,7 +67,7 @@ Make BLE library compatible with DUE so that BLE Shield and DUE can work togethe
 		#endif
 		}
 
-3. Nevigate to Arduino library -> RBL_ nRF8001 and open RBL_nRF8001.h. Add conditional compilation for AVR head files.
+3. Nevigate to Arduino library -> RBL\_nRF8001 and open RBL\_nRF8001.h. Add conditional compilation for AVR head files.
 
 		#if !defined(__SAM3X8E__)
 			#include <avr/sleep.h>
@@ -96,7 +96,7 @@ Make BLE library compatible with DUE so that BLE Shield and DUE can work togethe
 
 		#endif
 
-5. Nevigate to Arduino library -> BLE and open aci_ setup.cpp. Add board dependent defines for DUE in function aci_ setup_ fill(aci_ state_t *aci_ stat, uint8_ t *num_ cmd_ offset).
+5. Nevigate to Arduino library -> BLE and open aci\_setup.cpp. Add board dependent defines for DUE in function `aci_setup_fill(aci_state_t *aci_stat, uint8_t *num_cmd_offset)`.
 
 		static bool aci_setup_fill(aci_state_t *aci_stat, uint8_t *num_cmd_offset)
 		{
@@ -113,12 +113,12 @@ Make BLE library compatible with DUE so that BLE Shield and DUE can work togethe
 			... /* other code */
 		}
 
-6. Nevigate to Arduino library -> BLE and open hal_ aci_ tl.cpp. Add conditional compilation for AVR head files.
+6. Nevigate to Arduino library -> BLE and open hal\_aci\_tl.cpp. Add conditional compilation for AVR head files.
 
 		#if !defined(__SAM3X8E__)
 			#include <avr/sleep.h>
 		#endif
-Add SPI initialization code for DUE in function hal_ aci_ tl_ init(aci_ pins_ t *a_ pins, bool debug).
+Add SPI initialization code for DUE in function `hal_aci_tl_init(aci_pins_t *a_pins, bool debug)`.
 
 		void hal_aci_tl_init(aci_pins_t *a_pins, bool debug)
 		{
@@ -143,7 +143,7 @@ Add SPI initialization code for DUE in function hal_ aci_ tl_ init(aci_ pins_ t 
 		#endif
 			... /* other code */
 		}
-Add board dependent defines for DUE in function uint8_ t spi_ readwrite(const uint8_ t aci_byte).
+Add board dependent defines for DUE in function `uint8_t spi_readwrite(const uint8_t aci_byte)`.
 
 		static uint8_t spi_readwrite(const uint8_t aci_byte)
 		{
@@ -161,7 +161,7 @@ Add board dependent defines for DUE in function uint8_ t spi_ readwrite(const ui
 8. Plug BLE Shield on the DUE and make sure that REQN is located at D9 and RDYN located at D8. Connect DUE to the host PC using the **PROGRAMMING** USB port via micro USB cable. 
 
 9. Open Arduino IDE 1.5.2. Open the BLEControllerSketch, Arduino IDE Menu: **File > Examples > RBL_nRF8001 > BLEControllerSketch**
-![Alt text](images/BLE_Shield_DUE/open.jpg "BLEControllerSketch")
+![Alt text](BLE_Shield_DUE/open.jpg "BLEControllerSketch")
 
 10. Select Board and Serial Port  
    Arduino IDE Menu: **Tools > Board > Arduino Due (Programming Port)**  
@@ -172,8 +172,3 @@ Add board dependent defines for DUE in function uint8_ t spi_ readwrite(const ui
 12. Run BLE Controller app. Touch the up-left menu icon to select corresponding application: **BLE Controller**.
 
 13. Click "Scan" - if everything is correct, the list will show your BLE devices, select **BLE Shield** to connect. On success, it will shows all pins of your Arduino DUE board. Change the pin mode and set the pin state to control.
-
-## Resource ##
----
-
-[Related changed files](https://bitbucket.org/redbear/rblwiki/wiki/browse/SourceCode/BLE_DUE_Compatible)
